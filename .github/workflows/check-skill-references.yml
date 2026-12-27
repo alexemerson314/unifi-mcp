@@ -21,6 +21,11 @@ jobs:
         fetch-depth: 0
         fetch-tags: true
 
+    # Forks do not carry upstream's release tags, and the contract tests read the pinned ones.
+    - name: Fetch upstream release tags (forks only)
+      if: github.repository != 'sirkirby/unifi-mcp'
+      run: git fetch --no-recurse-submodules https://github.com/sirkirby/unifi-mcp.git 'refs/tags/*:refs/tags/*'
+
     - name: Set up Python
       uses: actions/setup-python@v7
       with:
